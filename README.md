@@ -1,41 +1,67 @@
-## 以下是原版PCL CE的说明文件（同样适用）所谓的Plain-Craft-Launcher-Clock是二次修改版
-**简体中文** | [English](README-EN.md) | [繁體中文](README-ZH_TW.md)
+# Plain Craft Launcher Clock
 
-<div align="center">
+简体中文 | [English](README-EN.md) | [繁體中文](README-ZH_TW.md)
 
-<img src="Plain Craft Launcher 2/Images/icon.ico" alt="Logo" width="80" height="80">
+> 在 **PCL CE** 基础上做的第三方修改版：**把服务器 / 可执行 `.jar` 的启动直接集成进启动器，当然，我们也更新了新的功能，也可以用于普通启动游戏。**。
+> 不是原版 PCL，也不是原版 PCL CE，与原作者无隶属关系。
 
-# PCL Community Edition
+PCL / PCL CE 本身是 Minecraft 客户端启动器。Clock 加的是「开服」这一侧——让启动器能拉起服务端或任意可执行 `.jar`，并围绕它补了服务器管理、联机和界面相关的东西，也会为普通玩家更新，有有趣的更新内容。
 
-[![Stars](https://img.shields.io/github/stars/PCL-Community/PCL-CE?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZD0iTTggLjI1YS43NS43NSAwIDAgMSAuNjczLjQxOGwxLjg4MiAzLjgxNSA0LjIxLjYxMmEuNzUuNzUgMCAwIDEgLjQxNiAxLjI3OWwtMy4wNDYgMi45Ny43MTkgNC4xOTJhLjc1MS43NTEgMCAwIDEtMS4wODguNzkxTDggMTIuMzQ3bC0zLjc2NiAxLjk4YS43NS43NSAwIDAgMS0xLjA4OC0uNzlsLjcyLTQuMTk0TC44MTggNi4zNzRhLjc1Ljc1IDAgMCAxIC40MTYtMS4yOGw0LjIxLS42MTFMNy4zMjcuNjY4QS43NS43NSAwIDAgMSA4IC4yNVoiIGZpbGw9IiNlYWM1NGYiLz48L3N2Zz4=&logoSize=auto&label=stars&labelColor=444444&color=eac54f)](https://github.com/PCL-Community/PCL-CE/)
-![GitHub Release](https://img.shields.io/github/v/release/PCL-Community/PCL-CE?label=release&logo=github&style=for-the-badge)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/PCL-Community/PCL-CE/build-test.yml?style=for-the-badge)
+---
 
-[![Issues](https://img.shields.io/github/issues/PCL-Community/PCL-CE?style=for-the-badge&label=issues&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/issues)
-[![Pull requests](https://img.shields.io/github/issues-pr/PCL-Community/PCL-CE?style=for-the-badge&label=pull%20requests&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/pulls)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/PCL-Community/PCL-CE/total?style=for-the-badge)
-[![哔哩哔哩](https://img.shields.io/badge/动态-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/3546847192811755/dynamic) <br />
+## 一、服务器与联机
 
-<a href="https://trendshift.io/repositories/21800?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/21800/weekly?language=C%23" alt="PCL-Community%2FPCL-CE | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/21800" alt="PCL-Community%2FPCL-CE | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+| 功能 | 版本 | 说明 |
+| --- | --- | --- |
+| 「服务器」页面 | `v0.19beta` / `v0.20beta` | 最早的地基版本里就有这个页面。v0.20beta 只修了「页面打不开」，维护者当时明确写了「不建议使用」 |
+| FRP 内网映射 | `v1.0.0` | 设置位于「更多工具」，用于把服务端暴露给外网联机 |
+| Web 服务器管理界面 | `v1.20.0beta` | 用网页管理服务器，可在局域网内访问；走公网需要自己搭 Web 托管环境。**该版本明确说明密码不是以不可逆格式保存**，公网暴露请谨慎，别复用重要密码 |
+| 三端互通 | `v1.26.0` | 服务端 / 桌面端 / 移动端互通，目前主要做两件事：局域网文件传输、服务器管理。维护者说后续会按反馈继续加功能 |
+| HTTPS 协议与证书支持 | `v1.26.0` | 该版本的修复项之一 |
+| 基岩版支持 | `v1.26.0` | **目前只是框架和空壳，没有实际功能**——维护者特意单独说明，以免误会 |
 
-[社区版下载](https://github.com/PCL-Community/PCL-CE/releases/latest) |
-[上游存储库](https://github.com/Meloong-Git/PCL)
+## 三、界面与个性化
 
-[提交问题](https://github.com/PCL-Community/PCL-CE/issues/new/choose) |
-[贡献指南](https://github.com/PCL-Community/PCL-CE/wiki/开发指南)
+- `v1.0.0`：UI 整体现代化、更好看的透明玻璃效果；更完整的管理界面与详细信息页；新增若干特殊 UI 控件页，位于「个性化」。
+- `v1.26.0`：更自由的自定义页面、插件下载页、更多动画。另有一条实用提示：**把视频放进背景图片文件夹，点「刷新」即可把视频当背景加载**。
+- `v1.27.0`：亚克力（透明）模式下给字体加上彩色，解决透明背景下字体看不清的问题。
+- 维护者在 `v1.26.0` 提过一个**尚未实现的设想**：以后可能做与 Wallpaper Engine 交互的插件
+---
+## 版本更新记录
 
-</div>
+完整发布说明与安装包见 [Releases](https://github.com/klnalortk/Plain-Craft-Launcher-Clock/releases)。
 
-PCL CE 是基于 PCL 开源代码二次开发的社区版本，包括了主线暂未制作的功能和改进！
+---
 
-社区版的版本号与主线并非严格对应关系，也请不要向官方仓库反馈社区版问题。
+## 下载与运行
 
-欢迎大家来用用看！
+版本 **[下载](https://github.com/klnalortk/Plain-Craft-Launcher-Clock/releases)**（2026-11-21）：
 
 
+- 目前发行 Windows 程序，安卓仍然在开发。按上游要求准备 **.NET 10 Desktop Runtime**；exe 是否自带运行时未经确认，装上运行时更稳妥。
+- 平台支持沿用 PCL CE：**Windows 10 1809 (17763) 及以上完整支持**；Windows 8 ~ 1809 理论能跑但不保证；Windows 7 及以下不支持；macOS / Linux 只能交叉编译、产物仍需拿到 Windows 测试。本修改版没有 Linux / macOS 包。
+- `v1.26.0` 发布说明另给了站外下载：https://wwbmg.lanzouv.com/b01i60cnif ，密码 `pclc`。优先用本仓库 Releases。
+- **没有自动更新**，升级请回 Releases 页手动下载。
 
-## 💻 支持平台
+| 想下载 | 地址 |
+| --- | --- |
+| 原版 PCL | https://afdian.com/a/LTCat |
+| PCL CE 官方 | https://github.com/PCL-Community/PCL-CE/releases/latest |
+| **Clock（本版）** | [本仓库 Releases](https://github.com/klnalortk/Plain-Craft-Launcher-Clock/releases) |
+
+**请不要在别的网站下载 PCL / PCL CE / Clock，有盗号风险。**
+
+---
+
+## 几句必要的提醒
+
+- 这是**非官方修改版**，不得以任何方式暗示原作者为您背书；本版问题请提到 [本仓库 Issues](https://github.com/klnalortk/Plain-Craft-Launcher-Clock/issues)，不要提交到上游仓库
+- 单人维护，产物未附签名校验文件；代码可能存在错误，也不保证运行稳定，**使用风险自负**。
+- 原作者 **龙腾猫跃** —— https://afdian.com/a/LTCat 。许可证沿用上游：`Plain Craft Launcher 2/` 主体程序适用自定义许可证（现行文本见 [PCL.Launcher/LICENCE](https://github.com/PCL-Community/PCL-CE/blob/dev/PCL.Launcher/LICENCE)），其余目录适用 Apache-2.0；任何修改、分发须遵守相应条款。
+
+ ---
+ 
+##  支持平台
 
 | 操作系统 | 支持情况 | 环境要求 |
 |---|---|---|
@@ -51,17 +77,6 @@ PCL CE 是基于 PCL 开源代码二次开发的社区版本，包括了主线�
 **❌ 不支持**：PCL CE 在这些平台的可用性较低，甚至压根打不开。请升级操作系统以使用 PCL CE。
 
 **⚠️ 仅跨平台开发支持（交叉编译）**：PCL CE 的源代码可以在 macOS 与 Linux 平台编译，但无法直接运行。作为开发者，你可以在这些平台上进行开发，然后将编译产物转移到 Windows 系统测试。
-
-**注**：    
-社区仅对最新版本的启动器提供支持。    
-取决于部分问题的特殊性（如系统不完整），有时你仍然必须升级操作系统以继续获得支持。    
-PCL CE 始终建议使用最新版本的操作系统以获得最佳体验。    
-你仍然可以尝试在不受支持的系统上使用 PCL CE，但可能会遇到很多额外问题。
-
-## 🔒 许可证
-
-- `Plain Craft Launcher 2/` 使用 [自定义许可证](https://github.com/PCL-Community/PCL-CE/blob/dev/Plain%20Craft%20Launcher%202/LICENCE)
-- `其余所有目录` 使用 [Apache License 2.0](https://github.com/PCL-Community/PCL-CE/blob/dev/LICENSE)
 
 
 ## 正式说明页
